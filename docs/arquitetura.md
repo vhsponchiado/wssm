@@ -111,10 +111,10 @@ Detalhes da conversão (`stickers/convert.ts`):
 
 | Dado | Onde | Sobrevive a reinício? |
 | --- | --- | --- |
-| Credenciais do WhatsApp | `DATA_DIR/auth/` | ✅ sim |
-| Histórico de atividade (30 itens) | `DATA_DIR/activity/events.sqlite` | ✅ sim |
-| Sessões de login | Memória | ❌ não |
-| Figurinhas preparadas | Pasta temporária do sistema + memória | ❌ não (expiram em 30 min) |
+| Credenciais do WhatsApp | `DATA_DIR/auth/` | Sim |
+| Histórico de atividade (30 itens) | `DATA_DIR/activity/events.sqlite` | Sim |
+| Sessões de login | Memória | Não |
+| Figurinhas preparadas | Pasta temporária do sistema + memória | Não (expiram em 30 min) |
 
 Como sessões e figurinhas ficam na memória, **não dá para rodar mais de uma instância** atrás de um load balancer: uma figurinha criada na instância A não existe na B. E duas instâncias com a mesma conta de WhatsApp derrubariam uma à outra.
 

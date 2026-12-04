@@ -37,8 +37,8 @@ curl -s -c jar.txt $BASE/auth/me
 
 # 2. Figurinha (o áudio é opcional)
 ID=$(curl -s -b jar.txt \
-  -F media=@examples/gato.png \
-  -F audio=@examples/miau.mp3 \
+  -F media=@examples/figurinha.png \
+  -F audio=@examples/som.mp3 \
   $BASE/stickers | node -p 'JSON.parse(require("fs").readFileSync(0)).id')
 
 # 3. Envio
@@ -99,7 +99,7 @@ const wssm = new WssmClient();
 const { whatsappConnected } = await wssm.session();
 if (!whatsappConnected) throw new Error("Conecte o WhatsApp em /admin primeiro.");
 
-const sticker = await wssm.createSticker("examples/gato.png", "examples/miau.mp3");
+const sticker = await wssm.createSticker("examples/figurinha.png", "examples/som.mp3");
 sticker.warnings.forEach((w) => console.warn(w));
 await wssm.send(sticker.id, "5511987654321");
 ```
@@ -118,7 +118,7 @@ me = http.get(f"{BASE}/auth/me").json()
 if not me["whatsappConnected"]:
     raise SystemExit("Conecte o WhatsApp em /admin primeiro.")
 
-with open("examples/gato.png", "rb") as media, open("examples/miau.mp3", "rb") as audio:
+with open("examples/figurinha.png", "rb") as media, open("examples/som.mp3", "rb") as audio:
     sticker = http.post(f"{BASE}/stickers", files={"media": media, "audio": audio}).json()
 
 result = http.post(f"{BASE}/stickers/{sticker['id']}/send", json={"to": "5511987654321"})

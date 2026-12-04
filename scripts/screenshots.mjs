@@ -12,8 +12,8 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, ".github/assets/screenshots");
-const media = join(root, "examples/gato.png");
-const audio = join(root, "examples/miau.mp3");
+const media = join(root, "examples/figurinha.png");
+const audio = join(root, "examples/som.mp3");
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const CHROME = process.env.CHROME ?? {
   darwin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -66,7 +66,7 @@ async function shot(name, { full = false } = {}) {
   await sleep(700);
   const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: full });
   writeFileSync(join(outDir, `${name}.png`), Buffer.from(data, "base64"));
-  console.log(`✓ ${name}.png`);
+  console.log(`salvo: ${name}.png`);
 }
 async function setFile(path) {
   const { root: doc } = await send("DOM.getDocument", { depth: -1, pierce: true });
@@ -89,11 +89,11 @@ try {
   await shot("01-inicio");
 
   await setFile(media);
-  await waitFor(`document.body.innerText.includes("gato.png")`);
+  await waitFor(`document.body.innerText.includes("figurinha.png")`);
   await clickText("Continuar");
   await sleep(400);
   await setFile(audio);
-  await waitFor(`document.body.innerText.includes("miau.mp3")`);
+  await waitFor(`document.body.innerText.includes("som.mp3")`);
   await shot("02-midia-e-som");
 
   await clickText("Gerar figurinha");

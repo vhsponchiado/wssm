@@ -77,8 +77,8 @@ A sessão fica salva em `apps/api/data/auth/`. Quando o servidor reinicia, ele r
 
 ## 4. Enviar a primeira figurinha
 
-1. Na página inicial, arraste uma imagem ou vídeo. Para testar, use [`examples/gato.png`](../examples/gato.png).
-2. Clique em **Continuar** e, se quiser, adicione um som. Para testar, use [`examples/miau.mp3`](../examples/miau.mp3).
+1. Na página inicial, arraste uma imagem ou vídeo. Para testar, use [`examples/figurinha.png`](../examples/figurinha.png).
+2. Clique em **Continuar** e, se quiser, adicione um som. Para testar, use [`examples/som.mp3`](../examples/som.mp3).
 3. Clique em **Gerar figurinha**. Toque na prévia para ouvir.
 4. Digite o número de destino com DDD e clique em **Enviar figurinha**.
 

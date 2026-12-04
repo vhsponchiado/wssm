@@ -30,13 +30,13 @@
 
 ## O que ele faz
 
-- 🖼️ **Aceita imagem, GIF ou vídeo** (até 80 MB) e converte para WebP 512 × 512, estático ou animado, já dentro do limite de tamanho do WhatsApp.
-- 🔊 **Junta um som**, de um áudio separado ou do próprio vídeo, convertido para Ogg Opus.
-- 👀 **Mostra uma prévia tocável** antes de enviar.
-- 📲 **Envia direto para qualquer número** pela conta conectada, com opção de mandar também uma cópia sem som.
-- 🔐 **Tem um painel de administrador** para conectar o WhatsApp por QR Code ou código de pareamento e acompanhar a atividade em tempo real.
-- 🧩 **Tem uma API REST versionada** (`/api/v1`) para integrar com bots e outros sistemas.
-- 📱 **Funciona no celular**, com interface responsiva.
+- **Aceita imagem, GIF ou vídeo** (até 80 MB) e converte para WebP 512 × 512, estático ou animado, já dentro do limite de tamanho do WhatsApp.
+- **Junta um som**, de um áudio separado ou do próprio vídeo, convertido para Ogg Opus.
+- **Mostra uma prévia tocável** antes de enviar.
+- **Envia direto para qualquer número** pela conta conectada, com opção de mandar também uma cópia sem som.
+- **Tem um painel de administrador** para conectar o WhatsApp por QR Code ou código de pareamento e acompanhar a atividade em tempo real.
+- **Tem uma API REST versionada** (`/api/v1`) para integrar com bots e outros sistemas.
+- **Funciona no celular**, com interface responsiva.
 
 ## Telas
 
@@ -64,7 +64,7 @@
 </table>
 
 <details>
-<summary><b>📱 Ver no celular</b></summary>
+<summary><b>Ver no celular</b></summary>
 <br />
 <div align="center"><img src=".github/assets/screenshots/05-mobile.png" alt="WSSM no celular" width="300" /></div>
 </details>
@@ -80,7 +80,7 @@ npm run dev              # interface em http://localhost:5173
 ```
 
 1. Abra **http://localhost:5173/admin**, entre com a senha e escaneie o QR Code com o WhatsApp.
-2. Volte para a página inicial, escolha uma mídia e um som. Para testar, use os arquivos de [`examples/`](examples/) 🐱
+2. Volte para a página inicial, escolha uma mídia e um som. Para testar, use os arquivos de [`examples/`](examples/).
 3. Ouça a prévia, digite o número e envie.
 
 Os detalhes estão em [Primeiros passos](docs/primeiros-passos.md).
@@ -115,7 +115,7 @@ Um **administrador** conecta uma conta de WhatsApp uma única vez. Depois disso,
 ```sh
 BASE=http://localhost:3000/api/v1
 curl -c jar.txt $BASE/auth/me                                                 # 1. sessão
-curl -b jar.txt -F media=@examples/gato.png -F audio=@examples/miau.mp3 \
+curl -b jar.txt -F media=@examples/figurinha.png -F audio=@examples/som.mp3 \
   $BASE/stickers                                                              # 2. → { "id": "…" }
 curl -b jar.txt -H 'Content-Type: application/json' \
   -d '{"to":"5511987654321"}' $BASE/stickers/<id>/send                        # 3. envia
@@ -125,15 +125,15 @@ O [Guia de integração](docs/integracao.md) tem um cliente pronto em **Node.js/
 
 ## Documentação
 
-| | |
+| Guia | Conteúdo |
 | --- | --- |
-| 🚀 [Primeiros passos](docs/primeiros-passos.md) | Instalar, rodar e mandar a primeira figurinha |
-| ⚙️ [Configuração](docs/configuracao.md) | Todas as variáveis do `.env` |
-| 📖 [Referência da API](docs/api.md) | Rotas, respostas, erros e limites |
-| 🧩 [Guia de integração](docs/integracao.md) | Exemplos em curl, Node.js e Python |
-| 🏗️ [Arquitetura](docs/arquitetura.md) | Módulos, conversão, segurança e o que fica salvo |
-| 🐳 [Deploy](docs/deploy.md) | Docker, Compose, nginx/Caddy e checklist |
-| 🩺 [Problemas comuns](docs/problemas-comuns.md) | Sintomas e soluções |
+| [Primeiros passos](docs/primeiros-passos.md) | Instalar, rodar e mandar a primeira figurinha |
+| [Configuração](docs/configuracao.md) | Todas as variáveis do `.env` |
+| [Referência da API](docs/api.md) | Rotas, respostas, erros e limites |
+| [Guia de integração](docs/integracao.md) | Exemplos em curl, Node.js e Python |
+| [Arquitetura](docs/arquitetura.md) | Módulos, conversão, segurança e o que fica salvo |
+| [Deploy](docs/deploy.md) | Docker, Compose, nginx/Caddy e checklist |
+| [Problemas comuns](docs/problemas-comuns.md) | Sintomas e soluções |
 
 ## Estrutura do projeto
 
@@ -174,5 +174,5 @@ Distribuído sob a licença **MIT** © 2026 Vinicius Sponchiado. Veja o arquivo 
 <br />
 <img src=".github/assets/logo.svg" alt="" width="40" />
 <br />
-<sub>Feito com 💚 e muitos miaus por Vinicius Sponchiado.</sub>
+<sub>Feito por Vinicius Sponchiado.</sub>
 </div>
