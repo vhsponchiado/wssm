@@ -1,0 +1,27 @@
+{
+  "name": "wssm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Figurinhas com som para WhatsApp. Monorepo com API NestJS e frontend Vite.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:api dev:web",
+    "dev:api": "npm run start:dev -w @wssm/api",
+    "dev:web": "npm run dev -w @wssm/web",
+    "build": "npm run build -w @wssm/api && npm run build -w @wssm/web",
+    "start": "npm run start:prod -w @wssm/api",
+    "typecheck": "npm run typecheck -w @wssm/api && npm run typecheck -w @wssm/web",
+    "lint": "npm run lint -w @wssm/web",
+    "test": "npm run test -w @wssm/api",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "npm-run-all2": "^8.0.0"
+  }
+}
